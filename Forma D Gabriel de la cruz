@@ -1,0 +1,106 @@
+def registrar_empleado(lista_empleados):
+    while True:
+        nombre = input("Ingrese el nombre completo del empleado: ").strip()
+        if nombre != "":
+            break
+        print("El nombre no puede estar vacío.")
+        
+    while True:
+        try:
+            edad = int(input("Ingrese la edad del empleado: "))
+            if edad > 0:
+                break
+            print("La edad debe ser un número entero mayor que cero.")
+        except ValueError:
+            print("Entrada inválida. Ingrese un número entero.")
+            
+    while True:
+        try:
+            salario = float(input("Ingrese el salario mensual del empleado: "))
+            if salario > 0:
+                break
+            print("El salario debe ser mayor que cero.")
+        except ValueError:
+            print("Entrada inválida. Ingrese un número decimal.")
+            
+    empleado = {
+        "nombre": nombre,
+        "edad": edad,
+        "salario": salario,
+        "activo": False
+    }
+    lista_empleados.append(empleado)
+    print("Empleado registrado exitosamente.")
+
+def buscar_empleado(lista_empleados, nombre_buscar):
+    for i in range(len(lista_empleados)):
+        if lista_empleados[i]["nombre"].lower() == nombre_buscar.lower():
+            return i
+    return -1
+
+def eliminar_empleado(lista_empleados):
+    nombre_eliminar = input("Ingrese el nombre del empleado que desea eliminar: ").strip()
+    posicion = buscar_empleado(lista_empleados, nombre_eliminar)
+    if posicion != -1:
+        lista_empleados.pop(posicion)
+        print("Registro eliminado exitosamente.")
+    else:
+        print(f"El empleado '{nombre_eliminar}' no se encuentra registrado.")
+
+def actualizar_estado(lista_empleados):
+    for empleado in lista_empleados:
+        if empleado["edad"] >= 18:
+            empleado["activo"] = True
+        else:
+            empleado["activo"] = False
+
+def mostrar_empleados(lista_empleados):
+    actualizar_estado(lista_empleados)
+    print("=== LISTA DE EMPLEADOS ===")
+    for empleado in lista_empleados:
+        if empleado["activo"]:
+            estado_texto = "ACTIVO"
+        else:
+            estado_texto = "INACTIVO"
+        print(f"Nombre: {empleado['nombre']}")
+        print(f"Edad: {empleado['edad']}")
+        print(f"Salario: {empleado['salario']}")
+        print(f"Estado: {estado_texto}")
+        print("********************************************")
+
+
+
+
+
+lista_empleados = []
+while True:
+    print("\n--- MENÚ Principal---")
+    print("1. Registrar empleado")
+    print("2. Buscar empleado")
+    print("3. Eliminar empleado")
+    print("4. Actualizar estado")
+    print("5. Mostrar empleados")
+    print("6. Salir")
+    opcion = input("Seleccione una opción: ").strip()
+    
+    if opcion == "1":
+        registrar_empleado(lista_empleados)
+    elif opcion == "2":
+        nombre_buscar = input("Ingrese el nombre a buscar: ").strip()
+        pos = buscar_empleado(lista_empleados, nombre_buscar)
+        if pos != -1:
+            print(f"Empleado encontrado en la posición {pos}.")
+        else:
+            print("Empleado no encontrado.")
+    elif opcion == "3":
+        eliminar_empleado(lista_empleados)
+    elif opcion == "4":
+        actualizar_estado(lista_empleados)
+        print("Estados de empleados actualizados.")
+    elif opcion == "5":
+        mostrar_empleados(lista_empleados)
+    elif opcion == "6":
+        print("Gracias por usar el sistema. Vuelva Pronto")
+        break
+    else:
+        print("Opción inválida. Intente de nuevo.")
